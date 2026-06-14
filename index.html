@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Best Notion Templates for Freelancers in 2026</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg-card: #14141f;
+    --bg-card-hover: #1a1a2a;
+    --text: #e4e4ed;
+    --text-muted: #9292a4;
+    --accent: #6c5ce7;
+    --accent-glow: rgba(108, 92, 231, 0.4);
+    --accent2: #a855f7;
+    --border: #252536;
+    --green: #10b981;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    --transition: 0.25s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== GRADIENT BACKGROUND EFFECTS ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -30%;
+    width: 160%;
+    height: 160%;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(108, 92, 231, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 60%, rgba(168, 85, 247, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 50px;
+    color: var(--accent2);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+    background: rgba(108, 92, 231, 0.08);
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #e4e4ed 0%, #a78bfa 50%, #6c5ce7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    box-shadow: 0 4px 24px var(--accent-glow);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(108, 92, 231, 0.55);
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  .btn-primary:hover::after { opacity: 1; }
+
+  /* ===== SECTION HEADERS ===== */
+  .section {
+    padding: 80px 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-header h2 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ===== TEMPLATE CARDS GRID ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(108, 92, 231, 0.3);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .card-rank {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 14px;
+  }
+
+  .tag-productivity { background: rgba(108, 92, 231, 0.15); color: var(--accent2); }
+  .tag-design      { background: rgba(16, 185, 129, 0.12); color: var(--green); }
+  .tag-project     { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
+  .tag-crm         { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
+  .tag-finance     { background: rgba(239, 68, 68, 0.12); color: #f87171; }
+  .tag-dev         { background: rgba(168, 85, 247, 0.12); color: #c084fc; }
+
+  .card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .card-price.free {
+    color: var(--green);
+  }
+
+  .card-link {
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: rgba(108, 92, 231, 0.12);
+    color: var(--accent2);
+    border: 1px solid rgba(108, 92, 231, 0.25);
+    transition: all var(--transition);
+  }
+
+  .card-link:hover {
+    background: rgba(108, 92, 231, 0.25);
+    border-color: var(--accent);
+  }
+
+  /* ===== WHY SECTION ===== */
+  .why-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 48px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 32px;
+    margin-top: 36px;
+  }
+
+  .why-item {
+    text-align: left;
+  }
+
+  .why-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .why-item h4 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .why-item p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 48px 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer a {
+    color: var(--accent2);
+    text-decoration: none;
+  }
+
+  .footer a:hover { text-decoration: underline; }
+
+  .disclaimer {
+    margin-top: 12px;
+    font-size: 0.78rem;
+    opacity: 0.55;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero { padding: 60px 0 48px; }
+    .hero h1 { font-size: 2rem; }
+    .hero p { font-size: 1rem; }
+    .section { padding: 48px 0; }
+    .section-header h2 { font-size: 1.7rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-section { padding: 32px 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 1.7rem; }
+    .btn { padding: 14px 28px; font-size: 0.95rem; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    animation: fadeInUp 0.5s ease backwards;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.20s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.30s; }
+  .card:nth-child(7) { animation-delay: 0.35s; }
+  .card:nth-child(8) { animation-delay: 0.40s; }
+  .card:nth-child(9) { animation-delay: 0.45s; }
+  .card:nth-child(10) { animation-delay: 0.50s; }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">2026 Edition &bull; Curated Picks</div>
+    <h1>10 Best Notion Templates<br>for Freelancers in 2026</h1>
+    <p>
+      Stop piecing together your workflow from five different tools.
+      These Notion templates give you a complete operating system —
+      project management, client CRM, invoicing, and more. All inside one beautiful workspace.
+    </p>
+    <a href="#templates" class="btn btn-primary">
+      👇 See the Top 10
+    </a>
+  </div>
+</section>
+
+<!-- ===== TEMPLATE CARDS ===== -->
+<section class="section" id="templates">
+  <div class="container">
+    <div class="section-header">
+      <h2>Top 10 Templates</h2>
+      <p>Hand-picked for freelance developers, designers, and consultants. Every template tested for quality, usability, and value.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Template 1 -->
+      <div class="card">
+        <div class="card-rank">#1 Top Pick</div>
+        <h3>Freelance Developer Client OS</h3>
+        <span class="tag tag-dev">Developer</span>
+        <p>All-in-one system with 6 databases: projects, tasks, clients CRM, invoices, meeting notes, and a daily dashboard. Built specifically for dev freelancers with tech stack tracking, repo URLs, and a full sales pipeline.</p>
+        <div class="card-footer">
+          <span class="card-price">$29</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+      <!-- Template 2 -->
+      <div class="card">
+        <div class="card-rank">#2</div>
+        <h3>Ultimate Freelancer Dashboard</h3>
+        <span class="tag tag-productivity">Productivity</span>
+        <p>Beautiful dashboard with goal tracking, habit tracker, income/expense log, and weekly planner. Perfect for freelancers who want to see their entire business and personal productivity in one view.</p>
+        <div class="card-footer">
+          <span class="card-price">$19</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+      <!-- Template 3 -->
+      <div class="card">
+        <div class="card-rank">#3</div>
+        <h3>Client Portal Pro</h3>
+        <span class="tag tag-crm">CRM &amp; Clients</span>
+        <p>Professional client-facing portal with project timelines, shared task boards, file repositories, and a client-branded dashboard. Share read-only views with clients to keep them in the loop without endless status emails.</p>
+        <div class="card-footer">
+          <span class="card-price">$39</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+      <!-- Template 4 -->
+      <div class="card">
+        <div class="card-rank">#4</div>
+        <h3>Freelance Finance OS</h3>
+        <span class="tag tag-finance">Finance</span>
+        <p>Comprehensive financial management: income tracking, expense categorization, tax estimator, profit/loss reports, and recurring invoice templates. Built for freelancers who want to stop dreading tax season.</p>
+        <div class="card-footer">
+          <span class="card-price">$25</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+      <!-- Template 5 -->
+      <div class="card">
+        <div class="card-rank">#5</div>
+        <h3>Design Project System</h3>
+        <span class="tag tag-design">Design</span>
+        <p>Tailored for freelance designers: project briefs, moodboard embeds, asset handoff tracker, revision rounds log, and client feedback collection. Works seamlessly with Figma embeds.</p>
+        <div class="card-footer">
+          <span class="card-price">$22</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+      <!-- Template 6 -->
+      <div class="card">
+        <div class="card-rank">#6</div>
+        <h3>Agency Operations Kit</h3>
+        <span class="tag tag-project">Project Mgmt</span>
+        <p>Sprint planning, resource allocation, capacity tracking, and team workload views. Built for small agencies (2-10 people) running multiple concurrent client projects.</p>
+        <div class="card-footer">
+          <span class="card-price">$49</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+      <!-- Template 7 -->
+      <div class="card">
+        <div class="card-rank">#7</div>
+        <h3>Content Creator Command Center</h3>
+        <span class="tag tag-productivity">Productivity</span>
+        <p>Content calendar, idea bank, sponsorship tracker, analytics dashboard, and publishing pipeline. Perfect for freelance writers, YouTubers, and newsletter authors managing a content business.</p>
+        <div class="card-footer">
+          <span class="card-price">$18</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+      <!-- Template 8 -->
+      <div class="card">
+        <div class="card-rank">#8</div>
+        <h3>Meeting &amp; Notes System</h3>
+        <span class="tag tag-productivity">Productivity</span>
+        <p>Structured meeting notes with auto-generated agendas, action item tracking, follow-up reminders, and a searchable archive. Never forget what you discussed in a client call again.</p>
+        <div class="card-footer">
+          <span class="card-price">$12</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+      <!-- Template 9 -->
+      <div class="card">
+        <div class="card-rank">#9</div>
+        <h3>Proposal &amp; Contract Builder</h3>
+        <span class="tag tag-crm">CRM &amp; Clients</span>
+        <p>Proposal templates (pre-written copy blocks), scope-of-work builder, pricing calculator, contract template links, and a send/approve pipeline. Close deals faster with less back-and-forth.</p>
+        <div class="card-footer">
+          <span class="card-price">$34</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+      <!-- Template 10 -->
+      <div class="card">
+        <div class="card-rank">#10</div>
+        <h3>Freelancer's Second Brain</h3>
+        <span class="tag tag-productivity">Productivity</span>
+        <p>PARA-method inspired knowledge management system: Projects, Areas, Resources, Archives. Includes a daily journal, learning tracker, book notes, and idea capture. Keep your brain clear for creative work.</p>
+        <div class="card-footer">
+          <span class="card-price">$15</span>
+          <a href="https://gumroad.com/a/XXXXX" class="card-link" target="_blank" rel="nofollow">View on Gumroad →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY NOTION TEMPLATES ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Notion Templates?</h2>
+      <p>Freelancers waste 10-20% of their time on non-billable admin work. Fix that.</p>
+    </div>
+
+    <div class="why-section">
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">⚡</div>
+          <h4>Launch in Minutes, Not Weeks</h4>
+          <p>Building a full project management system from scratch takes 20-40 hours. A template gives you the same result in 15 minutes. Duplicate, customize, and go.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💰</div>
+          <h4>Cheaper Than SaaS Subscriptions</h4>
+          <p>Monday.com costs $12-20/seat/month. ClickUp is $7-19. A one-time $29 Notion template replaces them both — forever. At your hourly rate, it pays for itself in one saved billable hour.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🔄</div>
+          <h4>Everything in One Place</h4>
+          <p>Stop context-switching between Todoist, Google Sheets, Apple Notes, and your email inbox. One Notion workspace for projects, tasks, clients, invoices, and notes — all linked together.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🎨</div>
+          <h4>100% Customizable</h4>
+          <p>Templates are starting points, not straitjackets. Add your own databases, tweak properties, change views. It's your system — make it fit your workflow perfectly.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">📱</div>
+          <h4>Works Everywhere</h4>
+          <p>Desktop, web, iOS, Android. Your entire business is in your pocket. Add tasks during client calls, check invoices from your phone, prep for meetings on the go.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🚀</div>
+          <h4>Level Up Your Professionalism</h4>
+          <p>Walking into a client call with structured notes, a clear project board, and instant invoice records makes you look like the pro you are. Systems = confidence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <p>
+      Curated with ❤️ for freelancers. Some links are affiliate links — we may earn a commission at no extra cost to you.
+    </p>
+    <p class="disclaimer">
+      This site is not affiliated with Notion Labs Inc. All trademarks belong to their respective owners.
+      Prices listed are approximate and may vary. Last updated: June 2026.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
