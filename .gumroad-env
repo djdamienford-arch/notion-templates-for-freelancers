@@ -1,0 +1,11 @@
+# Gumroad Affiliate Configuration
+# ===============================
+# Replace XXXXX with your actual Gumroad affiliate ID.
+# Get it from: https://gumroad.com/settings/affiliates
+#
+# To activate, source this file or copy the values into your .zshrc:
+#   source ~/businesses/gumroad-affiliate/.gumroad-env
+
+export GUMROAD_AFFILIATE_ID=XXXXX
+export GUMROAD_AFFILIATE_URL_PREFIX=https://gumroad.com/a/
+export GUMROAD_LANDING_PAGE=https://djdamienford-arch.github.io/notion-templates-for-freelancers/
